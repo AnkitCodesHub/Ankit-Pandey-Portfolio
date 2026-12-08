@@ -175,6 +175,81 @@
   }
 
   /* --------------------------------------------------------------------------
+     4a. Project card details: open on desktop (and without JS), collapsed on
+         phones to keep cards short. Content always stays in the HTML.
+     -------------------------------------------------------------------------- */
+  const phoneQuery = window.matchMedia('(max-width: 767px)');
+  const cardDetails = Array.from(document.querySelectorAll('details.card-more'));
+  function syncCardDetails() {
+    cardDetails.forEach((d) => { d.open = !phoneQuery.matches; });
+  }
+  syncCardDetails();
+  if (phoneQuery.addEventListener) {
+    phoneQuery.addEventListener('change', syncCardDetails);
+  }
+
+  /* --------------------------------------------------------------------------
+     4b. Header scroll-edge state (fade appears only when content is beneath)
+     -------------------------------------------------------------------------- */
+  if (header) {
+    let ticking = false;
+    const syncHeader = () => {
+      header.classList.toggle('is-scrolled', window.scrollY > 8);
+      ticking = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(syncHeader);
+      }
+    }, { passive: true });
+    syncHeader();
+  }
+
+  /* --------------------------------------------------------------------------
+     4c. Sync Ring (hero WebGL) — capable desktops only, after load + idle.
+         Everything else keeps the static SVG fallback already in the HTML.
+     -------------------------------------------------------------------------- */
+  const ringStage = document.getElementById('ring-stage');
+  const ringModuleUrl = (document.currentScript && document.currentScript.src)
+    ? new URL('hero-ring.js', document.currentScript.src).href
+    : './assets/js/hero-ring.js';
+
+  function canRunRing() {
+    if (!ringStage || prefersReducedMotion) return false;
+    if (!window.matchMedia('(min-width: 1024px) and (hover: hover)').matches) return false;
+    const conn = navigator.connection;
+    if (conn && conn.saveData) return false;
+    try {
+      const test = document.createElement('canvas');
+      return !!(test.getContext('webgl'));
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function loadRing() {
+    if (!canRunRing()) return;
+    import(ringModuleUrl)
+      .then((mod) => mod.initSyncRing(ringStage))
+      .catch(() => { /* static fallback remains */ });
+  }
+
+  const scheduleRing = () => {
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(loadRing, { timeout: 2000 });
+    } else {
+      window.setTimeout(loadRing, 400);
+    }
+  };
+
+  if (document.readyState === 'complete') {
+    scheduleRing();
+  } else {
+    window.addEventListener('load', scheduleRing, { once: true });
+  }
+
+  /* --------------------------------------------------------------------------
      5. Copy Email Button
      -------------------------------------------------------------------------- */
   const copyBtn = document.getElementById('copy-email-btn');

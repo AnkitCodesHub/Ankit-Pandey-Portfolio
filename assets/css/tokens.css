@@ -1,33 +1,64 @@
 /* ==========================================================================
-   Design Tokens — Graphite + Warm White + Electric Blue
-   Technical Editorial Restraint · WCAG AA Verified
+   Design Tokens v2 — "Graphite Editorial"
+   All text pairs verified WCAG 2.2 AA (see DESIGN_SYSTEM.md §2.1).
    ========================================================================== */
 
+@font-face {
+  font-family: 'Geist';
+  src: url('../fonts/geist-latin-var.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../fonts/jetbrains-mono-latin-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../fonts/jetbrains-mono-latin-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  /* Palette — Dark Graphite (Default) */
-  --bg-canvas: #101318;
-  --bg-surface: #191f28;
-  --bg-elevated: #212936;
-  --bg-recessed: #0b0e12;
-  --bg-nav: rgba(16, 19, 24, 0.92);
+  /* ---- Surfaces ---- */
+  --bg-canvas: #0e1116;
+  --bg-surface: #151a21;
+  --bg-elevated: #1c222c;
+  --bg-raised: #232a35;
+  --bg-recessed: #0a0c10;
+  --bg-nav: rgba(14, 17, 22, 0.72);
+  --bg-nav-solid: #0e1116;
 
-  --text-primary: #f4f5f7;
-  --text-secondary: #a6afbd;
-  --text-muted: #8490a3;
+  /* ---- Text ---- */
+  --text-primary: #f5f6f8;
+  --text-secondary: #a3adbb;
+  --text-tertiary: #8a95a6;
 
-  --accent: #4385f5;
-  --accent-hover: #5a94f7;
+  /* ---- Accent ---- */
+  --accent: #4385f5;            /* non-text: rings, lines, 3D light */
+  --accent-text: #7aa7ff;       /* blue text on dark (7.9:1) */
   --accent-subtle: rgba(67, 133, 245, 0.12);
+  --accent-glow: rgba(67, 133, 245, 0.22);
 
-  /* High-contrast CTA surface (5.17:1 WCAG AA pass with #FFFFFF) */
   --cta-bg: #2563eb;
   --cta-bg-hover: #1d4ed8;
   --cta-text: #ffffff;
 
-  --border-subtle: #303a49;
-  --border-strong: #414e62;
-  --border-hairline: rgba(244, 245, 247, 0.08);
+  /* ---- Lines ---- */
+  --border-hairline: rgba(255, 255, 255, 0.07);
+  --border-subtle: #262e3a;
+  --border-strong: #364152;
+  --border-control: #5b6677;    /* ≥3:1 for form controls */
 
+  /* ---- Status ---- */
   --status-live: #34d399;
   --status-live-ring: rgba(52, 211, 153, 0.18);
   --danger: #f87171;
@@ -35,113 +66,123 @@
   --danger-text: #ffffff;
   --success-text: #34d399;
 
-  --bezel-bg: #11151c;
-  --bezel-border: #303a49;
-  --browser-dot: #303a49;
+  /* ---- Device frames ---- */
+  --bezel-bg: #0a0c10;
+  --bezel-border: #2b3442;
+  --browser-dot: #364152;
+
+  /* ---- 3D scene colours (read by hero-ring.js) ---- */
+  --ring-base: #8a95a6;
+  --ring-light: #4385f5;
+  --ring-bg: #0e1116;
 
   color-scheme: dark;
 
-  /* Typography */
-  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* ---- Typography ---- */
+  --font-sans: 'Geist', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --text-h1: clamp(2.375rem, 5vw, 3.75rem);
-  --text-subtitle: clamp(1.125rem, 2vw, 1.375rem);
-  --text-h2: clamp(1.5rem, 3vw, 2rem);
-  --text-flagship: clamp(1.375rem, 2.2vw, 1.625rem);
-  --text-h3: 1.125rem;
-  --text-lead: 1.0625rem;
-  --text-body: 0.9375rem;
-  --text-sm: 0.875rem;
+  --text-display: clamp(3.5rem, 9vw, 8.25rem);
+  --text-h2: clamp(2.25rem, 4.6vw, 3.75rem);
+  --text-flagship: clamp(2rem, 3.6vw, 3rem);
+  --text-h3: 1.375rem;
+  --text-lead: clamp(1.125rem, 1.6vw, 1.3125rem);
+  --text-body: 1.0625rem;
+  --text-sm: 0.9375rem;
+  --text-meta: 0.8125rem;
+  --text-label: 0.75rem;
   --text-mono: 0.8125rem;
   --text-xs: 0.75rem;
 
-  /* Spacing Scale */
-  --space-1: 0.25rem;   /* 4px */
-  --space-2: 0.5rem;    /* 8px */
-  --space-3: 0.75rem;   /* 12px */
-  --space-4: 1rem;      /* 16px */
-  --space-5: 1.25rem;   /* 20px */
-  --space-6: 1.5rem;    /* 24px */
-  --space-8: 2rem;      /* 32px */
-  --space-10: 2.5rem;   /* 40px */
-  --space-12: 3rem;     /* 48px */
-  --space-14: 3.5rem;   /* 56px */
-  --space-16: 4rem;     /* 64px */
-  --space-22: 5.5rem;   /* 88px */
-  --space-24: 6rem;     /* 96px */
-  --space-28: 7rem;     /* 112px */
+  /* ---- Spacing (4px base) ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+  --section-y: clamp(5rem, 11vw, 10rem);
 
-  /* Layout Widths */
-  --container-max: 1200px;
+  /* ---- Layout ---- */
+  --container-max: 1240px;
   --gutter: 24px;
   --gutter-mobile: 20px;
   --nav-height: 64px;
-  --nav-height-mobile: 60px;
+  --nav-height-mobile: 56px;
 
-  /* Border Radii */
+  /* ---- Radii ---- */
   --radius-xs: 6px;
   --radius-sm: 8px;
   --radius-md: 12px;
-  --radius-lg: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
   --radius-pill: 9999px;
 
-  /* Shadows */
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
-  --shadow-media: 0 20px 44px rgba(0, 0, 0, 0.48);
-  --shadow-float: 0 10px 28px rgba(0, 0, 0, 0.42);
-  --shadow-pop: 0 20px 48px rgba(0, 0, 0, 0.56);
+  /* ---- Elevation ---- */
+  --shadow-sm: 0 2px 8px rgba(3, 8, 20, 0.35);
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 24px 48px -24px rgba(3, 8, 20, 0.7);
+  --shadow-media: 0 40px 80px -32px rgba(3, 8, 20, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --shadow-float: 0 10px 28px rgba(3, 8, 20, 0.5);
+  --shadow-pop: 0 20px 48px rgba(3, 8, 20, 0.6);
 
-  /* Motion */
+  /* ---- Motion ---- */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-fast: 150ms;
-  --duration-reveal: 350ms;
-
-  /* Responsive Breakpoint Tokens (reference values used in @media rules) */
-  --bp-xs: 380px;       /* Small mobile: 320px - 375px */
-  --bp-sm: 640px;       /* Standard mobile: 390px - 430px */
-  --bp-md: 900px;       /* Tablet nav/stack threshold */
-  --bp-lg: 1080px;      /* Tablet grid threshold (768px - 1024px) */
-  --bp-xl: 1440px;      /* Desktop reference (1280px - 1440px+) */
+  --ease-emphasis: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-press: 100ms;
+  --dur-quick: 200ms;
+  --dur-reveal: 450ms;
+  --duration-fast: 150ms;      /* legacy alias (chat widget) */
+  --duration-reveal: 450ms;    /* legacy alias */
+  --text-muted: var(--text-tertiary); /* legacy alias (chat widget) */
 }
 
-/* Optional Light Theme — Preserves user theme-toggle feature with WCAG AA contrast */
+/* Light theme — kept from the previous design (theme toggle is existing functionality) */
 :root[data-theme="light"] {
-  --bg-canvas: #f8fafc;
+  --bg-canvas: #f7f8fa;
   --bg-surface: #ffffff;
-  --bg-elevated: #f1f5f9;
+  --bg-elevated: #f0f2f5;
+  --bg-raised: #e6e9ee;
   --bg-recessed: #e2e8f0;
-  --bg-nav: rgba(248, 250, 252, 0.92);
+  --bg-nav: rgba(247, 248, 250, 0.78);
+  --bg-nav-solid: #f7f8fa;
 
   --text-primary: #0f172a;
   --text-secondary: #334155;
-  --text-muted: #475569;
+  --text-tertiary: #475569;
 
   --accent: #2563eb;
-  --accent-hover: #1d4ed8;
+  --accent-text: #1d4ed8;
   --accent-subtle: rgba(37, 99, 235, 0.1);
+  --accent-glow: rgba(37, 99, 235, 0.14);
 
-  --cta-bg: #2563eb;
-  --cta-bg-hover: #1d4ed8;
-  --cta-text: #ffffff;
-
-  --border-subtle: #cbd5e1;
-  --border-strong: #94a3b8;
   --border-hairline: rgba(15, 23, 42, 0.08);
+  --border-subtle: #dbe1e8;
+  --border-strong: #cbd5e1;
+  --border-control: #64748b;
 
   --status-live: #059669;
   --status-live-ring: rgba(5, 150, 105, 0.16);
   --danger: #dc2626;
   --danger-bg: #dc2626;
-  --danger-text: #ffffff;
   --success-text: #047857;
 
   --bezel-bg: #0f172a;
   --bezel-border: #334155;
   --browser-dot: #cbd5e1;
 
+  --ring-base: #64748b;
+  --ring-light: #2563eb;
+  --ring-bg: #f7f8fa;
+
   --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
-  --shadow-media: 0 16px 36px rgba(15, 23, 42, 0.14);
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 24px 48px -28px rgba(15, 23, 42, 0.18);
+  --shadow-media: 0 32px 64px -28px rgba(15, 23, 42, 0.28), 0 0 0 1px rgba(15, 23, 42, 0.06);
   --shadow-float: 0 8px 24px rgba(15, 23, 42, 0.1);
   --shadow-pop: 0 18px 44px rgba(15, 23, 42, 0.14);
 

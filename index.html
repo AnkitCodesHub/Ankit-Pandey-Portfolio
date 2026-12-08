@@ -39,14 +39,13 @@
   <meta name="twitter:image" content="https://ankitcodeshub.github.io/Ankit-Pandey-Portfolio/assets/images/og-preview.png" />
   <meta name="twitter:image:alt" content="Ankit Pandey — Software Engineer Portfolio" />
 
-  <!-- Fonts (non-render-blocking async stylesheet + swap) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" /></noscript>
 
-  <!-- Preload LCP Hero Portrait -->
-  <link rel="preload" as="image" imagesrcset="./assets/images/hero-360.webp 360w, ./assets/images/hero-480.webp 480w, ./assets/images/hero-640.webp 640w, ./assets/images/hero-800.webp 800w" imagesizes="(max-width: 640px) calc(100vw - 60px), (max-width: 900px) 320px, 360px" />
+  <!-- Fonts: self-hosted Geist (variable) + JetBrains Mono, OFL licensed -->
+  <link rel="preload" href="./assets/fonts/geist-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+
+  <!-- Preload LCP portrait (art-directed: 1:1 on phones, 4:5 from 768px) -->
+  <link rel="preload" as="image" media="(max-width: 767px)" imagesrcset="./assets/images/portrait-1x1-320.webp 320w, ./assets/images/portrait-1x1-560.webp 560w" imagesizes="128px" />
+  <link rel="preload" as="image" media="(min-width: 768px)" imagesrcset="./assets/images/portrait-4x5-480.webp 480w, ./assets/images/portrait-4x5-720.webp 720w, ./assets/images/portrait-4x5-960.webp 960w" imagesizes="(max-width: 1023px) 340px, 420px" />
 
   <!-- Theme Initialization (defaults to Graphite dark palette unless visitor saved light) -->
   <script>
@@ -90,7 +89,7 @@
         "jobTitle": "Software Engineer",
         "description": "Software engineer from Patna, India, building Android apps in Kotlin and Jetpack Compose and full-stack web systems with React, Node.js and NestJS. Creator of Consnow.",
         "url": "https://ankitcodeshub.github.io/Ankit-Pandey-Portfolio/",
-        "image": "https://ankitcodeshub.github.io/Ankit-Pandey-Portfolio/assets/images/hero-800.webp",
+        "image": "https://ankitcodeshub.github.io/Ankit-Pandey-Portfolio/assets/images/portrait-4x5-960.webp",
         "email": "mailto:ankitraj5309@gmail.com",
         "address": {
           "@type": "PostalAddress",
@@ -182,7 +181,6 @@
   }
   </script>
 </head>
-
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
@@ -197,8 +195,8 @@
       <div class="nav-right">
         <ul class="nav-links" id="nav-links">
           <li><a href="#about">About</a></li>
-          <li><a href="#experience">Experience</a></li>
           <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#education">Education</a></li>
           <li><a href="#contact" class="nav-cta">Contact</a></li>
@@ -226,8 +224,8 @@
     <div class="mobile-nav" id="mobile-nav" hidden>
       <ul class="mobile-nav-list">
         <li><a href="#about">About</a></li>
-        <li><a href="#experience">Experience</a></li>
         <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -243,78 +241,92 @@
 
   <main id="main-content">
     <!-- 1. HERO -->
-    <section id="hero" class="hero-section" aria-labelledby="hero-heading">
+    <section id="hero" class="hero" aria-labelledby="hero-heading">
       <div class="container hero-grid">
-        <div class="hero-content">
-          <div class="status-pill">
+        <div class="hero-copy">
+          <p class="status-pill">
             <span class="live-dot" aria-hidden="true"></span>
-            <span>Open to Software Engineer roles (Android &amp; Full-Stack)</span>
-          </div>
-
-          <h1 id="hero-heading" class="hero-name">Ankit Pandey</h1>
-
-          <p class="hero-subtitle">
-            Software Engineer — Android &amp; Full-Stack Application Development
+            <span>Open to Software Engineer roles<span class="status-long"> (Android &amp; Full-Stack)</span></span>
           </p>
 
-          <p class="hero-tagline">
-            I build production Android apps and full-stack web systems end to end—from Kotlin &amp; Jetpack Compose clients to NestJS, Node.js, PostgreSQL, and MongoDB backends.
+          <h1 id="hero-heading" class="hero-name"><span>Ankit</span> <span>Pandey</span></h1>
+
+          <p class="hero-title">Software Engineer — Android &amp; Full-Stack Development</p>
+
+          <p class="hero-desc">
+            I build Android apps in Kotlin and Jetpack Compose, the NestJS and PostgreSQL backends behind them, and I keep a production Laravel platform running.
           </p>
 
           <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">
-              <span>View projects</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19" /><polyline points="19 12 12 19 5 12" /></svg>
+            <a href="#projects" class="btn btn-primary btn-lg">
+              <span>Explore Projects</span>
+              <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
             </a>
-            <a href="./Resume.pdf" download class="btn btn-secondary">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
-              <span>Download resume</span>
-            </a>
-            <a href="#contact" class="btn btn-ghost">Contact me</a>
+            <a href="#contact" class="btn btn-secondary btn-lg">Contact Me</a>
           </div>
 
-          <div class="hero-secondary-cta">
-            <a
-              href="https://ankit-mac-portfolio.hrishabkumarpandey022.workers.dev/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-ghost hero-interactive-btn"
-            >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" /></svg>
-              <span>Explore Interactive Portfolio</span>
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7" /><polyline points="7 7 17 7 17 17" /></svg>
-            </a>
-          </div>
+          <p class="hero-links">
+            <a href="./Resume.pdf" download class="text-link">Résumé (PDF) <span aria-hidden="true">↓</span></a>
+            <a href="https://ankit-mac-portfolio.hrishabkumarpandey022.workers.dev/" target="_blank" rel="noopener noreferrer" class="text-link">Interactive Mac-style portfolio <span aria-hidden="true">↗</span></a>
+          </p>
         </div>
 
-        <figure class="hero-stage">
-          <div class="hero-portrait-frame">
+        <div class="hero-visual">
+          <div class="ring-stage" id="ring-stage" aria-hidden="true">
+            <!-- Static fallback of the Sync Ring (replaced by WebGL on capable desktops) -->
+            <svg class="ring-fallback" viewBox="0 0 400 400" focusable="false">
+              <defs>
+                <linearGradient id="ringMetal" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="var(--ring-base)" stop-opacity="0.95" />
+                  <stop offset="0.45" stop-color="var(--ring-bg)" stop-opacity="0.9" />
+                  <stop offset="0.7" stop-color="var(--ring-base)" stop-opacity="0.55" />
+                  <stop offset="1" stop-color="var(--ring-light)" stop-opacity="0.9" />
+                </linearGradient>
+              </defs>
+              <g transform="rotate(-28 200 200)">
+                <ellipse cx="200" cy="200" rx="150" ry="62" fill="none" stroke="url(#ringMetal)" stroke-width="30" />
+                <ellipse cx="200" cy="200" rx="150" ry="62" fill="none" stroke="var(--ring-light)" stroke-opacity="0.55" stroke-width="1.5" />
+                <ellipse cx="200" cy="200" rx="135" ry="49" fill="none" stroke="var(--ring-base)" stroke-opacity="0.35" stroke-width="1" />
+              </g>
+            </svg>
+          </div>
+
+          <figure class="hero-portrait">
             <picture>
-              <source type="image/webp" srcset="./assets/images/hero-360.webp 360w, ./assets/images/hero-480.webp 480w, ./assets/images/hero-640.webp 640w, ./assets/images/hero-800.webp 800w" sizes="(max-width: 640px) calc(100vw - 60px), (max-width: 900px) 320px, 360px" />
+              <source media="(max-width: 767px)" type="image/webp" srcset="./assets/images/portrait-1x1-320.webp 320w, ./assets/images/portrait-1x1-560.webp 560w" sizes="128px" width="560" height="560" />
+              <source type="image/webp" srcset="./assets/images/portrait-4x5-480.webp 480w, ./assets/images/portrait-4x5-720.webp 720w, ./assets/images/portrait-4x5-960.webp 960w" sizes="(max-width: 1023px) 340px, 420px" />
               <img
-                src="./assets/images/hero-800.webp"
-                width="800"
-                height="1029"
+                src="./assets/images/portrait-4x5-960.webp"
+                width="960"
+                height="1201"
                 alt="Ankit Pandey, Software Engineer specializing in Android and Full-Stack Development"
                 class="hero-photo"
                 fetchpriority="high"
-                decoding="sync"
+                decoding="async"
               />
             </picture>
-          </div>
-          <figcaption class="hero-caption">
-            <span>Patna, India · Kotlin / JS</span>
-            <span>Compose · NestJS · PG</span>
-          </figcaption>
-        </figure>
+            <figcaption class="hero-caption">Patna, India · IST</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="container">
+        <ul class="hero-stack" aria-label="Core technologies">
+          <li>Kotlin</li>
+          <li>Jetpack Compose</li>
+          <li>NestJS</li>
+          <li>PostgreSQL</li>
+          <li>React</li>
+          <li>Laravel</li>
+        </ul>
       </div>
     </section>
 
     <!-- 2. ABOUT -->
     <section id="about" class="section" aria-labelledby="about-heading">
-      <div class="container about-grid reveal">
-        <div class="about-meta-col">
-          <p class="section-eyebrow">01 / ABOUT</p>
+      <div class="container split reveal">
+        <div class="split-aside">
+          <p class="section-eyebrow">01 / About</p>
           <h2 id="about-heading" class="section-title">About Ankit Pandey</h2>
           <dl class="fact-list">
             <div class="fact-row">
@@ -336,9 +348,9 @@
           </dl>
         </div>
 
-        <div class="about-narrative-col">
-          <p class="about-lead">Practical engineering from device APIs to cloud deployments.</p>
-          <div class="about-body">
+        <div class="split-main">
+          <p class="about-lead">Practical engineering, from device APIs to cloud deployments.</p>
+          <div class="prose">
             <p>
               Ankit Pandey is a software engineer from Patna, India, who builds Android apps in Kotlin and Jetpack Compose and full-stack web systems with React, Node.js and NestJS. He independently built Consnow, an Android status-sharing app with a NestJS and PostgreSQL backend, and maintains the Infinity Interns web platform. He studied B.Tech Electrical Engineering at Government Engineering College, Nawada.
             </p>
@@ -353,200 +365,160 @@
       </div>
     </section>
 
-    <!-- 3. EXPERIENCE -->
-    <section id="experience" class="section" aria-labelledby="experience-heading">
+    <!-- 3. FEATURED PROJECTS -->
+    <section id="projects" class="section" aria-labelledby="projects-heading">
       <div class="container">
         <div class="section-header reveal">
-          <p class="section-eyebrow">02 / EXPERIENCE</p>
-          <h2 id="experience-heading" class="section-title">Experience</h2>
+          <p class="section-eyebrow">02 / Featured projects</p>
+          <h2 id="projects-heading" class="section-title">Projects: Android and Full-Stack Applications</h2>
+          <p class="section-sub">Production Android apps, full-stack web services, and live platform recovery.</p>
         </div>
+      </div>
 
-        <ol class="timeline timeline--primary reveal stagger">
-          <li class="timeline-item timeline-item--primary reveal-item" style="--i: 0">
-            <div class="timeline-period">
-              <span class="timeline-date"><time datetime="2026-09">Sep 2026</time> – Present</span>
-              <span class="timeline-scope">Play Store Testing</span>
+      <!-- Flagship: Consnow -->
+      <div class="flagship-wrap">
+        <article class="flagship reveal" aria-labelledby="consnow-title">
+          <div class="flagship-head">
+            <div class="flagship-copy">
+              <p class="flagship-meta">
+                <span class="meta-label">Flagship case study</span>
+                <span class="meta-label">v1.7.1</span>
+                <span class="status-badge"><span class="live-dot" aria-hidden="true"></span><span>In Play Store testing</span></span>
+              </p>
+              <h3 id="consnow-title" class="flagship-title">Consnow <span class="flagship-title-sub">Android live-status sharing app</span></h3>
+              <p class="flagship-lead">Consnow is an Android app, built independently by Ankit Pandey, that lets close contacts see each other's daily steps, recent movement and phone-unlock status without sending check-in messages.</p>
+
+              <div class="project-actions">
+                <a href="./consnow.apk" download class="btn btn-primary">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
+                  <span>Download APK</span>
+                </a>
+                <a href="https://github.com/AnkitCodesHub/Consnow-android" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                  <span>Android GitHub</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7" /><polyline points="7 7 17 7 17 17" /></svg>
+                </a>
+                <a href="https://github.com/AnkitCodesHub/consnow-backend" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                  <span>Backend GitHub</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7" /><polyline points="7 7 17 7 17 17" /></svg>
+                </a>
+                <a href="https://ankitcodeshub.github.io/consow-privacy/" target="_blank" rel="noopener noreferrer" class="text-link">Privacy policy <span aria-hidden="true">↗</span></a>
+              </div>
             </div>
-            <div class="timeline-content">
-              <h3 class="timeline-role">Sole Developer &amp; Creator — Consnow</h3>
-              <p class="timeline-org">Android &amp; Full-Stack Product</p>
-              <ul class="timeline-bullets">
-                <li>Designed and built the application end to end, pairing a Kotlin and Jetpack Compose Android client (MVVM, Room) with a NestJS, TypeORM, and PostgreSQL backend secured via JWT authentication.</li>
-                <li>Engineered resilient background synchronization with a Foreground Service sync loop to keep live step and last-unlock updates flowing despite restrictive OEM battery throttling.</li>
-                <li>Implemented local Room persistence for offline data handling, REST database integration, and ongoing production debugging and maintenance.</li>
-              </ul>
-              <div class="pill-list timeline-tech">
+
+            <div class="flagship-stage">
+              <div class="phone3d">
+                <div class="phone-frame phone-frame--flagship">
+                  <img
+                    src="./assets/images/consnow.webp"
+                    width="440"
+                    height="985"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Consnow Android app UI showing 241 today's steps, sync badge, unlocked state, invite code 2F8LRJ, and connected contact"
+                  />
+                </div>
+                <div class="phone-shadow" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="case-grid">
+            <div class="case-block">
+              <h4>What it does &amp; problem solved</h4>
+              <p>It passively shares today's step count, movement recency, and last-unlock state with close contacts—eliminating routine "are you awake?" check-in texts.</p>
+            </div>
+            <div class="case-block">
+              <h4>My contribution &amp; stack</h4>
+              <p>Solo-built both the Android client and the REST API backend: JWT registration/login, idempotent peer invite codes, and monotonic daily step syncing.</p>
+              <div class="pill-list">
                 <span class="tech-pill">Kotlin</span>
                 <span class="tech-pill">Jetpack Compose</span>
-                <span class="tech-pill">MVVM</span>
-                <span class="tech-pill">Room</span>
                 <span class="tech-pill">NestJS</span>
-                <span class="tech-pill">TypeORM</span>
                 <span class="tech-pill">PostgreSQL</span>
                 <span class="tech-pill">JWT</span>
               </div>
             </div>
-          </li>
-
-          <li class="timeline-item timeline-item--primary reveal-item" style="--i: 1">
-            <div class="timeline-period">
-              <span class="timeline-date"><time datetime="2026-10">Oct 2026</time> – Present</span>
-              <span class="timeline-scope">Production Web</span>
+            <div class="case-block">
+              <h4>Key technical challenge</h4>
+              <p>OEM battery throttling (such as OnePlus aggressive background limits) kills scheduled background work after 30–60+ minutes; solved with a resilient Foreground Service sync loop so live status stays fresh.</p>
             </div>
-            <div class="timeline-content">
-              <h3 class="timeline-role">Freelance Developer — Infinity Interns</h3>
-              <p class="timeline-org">Laravel / PHP / MySQL · Production Platform</p>
-              <ul class="timeline-bullets">
-                <li>Led production platform recovery and security auditing after a hostile developer handover, inspecting the server for backdoors and rotating all credentials.</li>
-                <li>Built an automated GitHub Actions CI/CD pipeline from scratch and continue to manage production deployment maintenance as sole active maintainer.</li>
-              </ul>
-              <div class="pill-list timeline-tech">
+          </div>
+
+          <div class="flow">
+            <p class="meta-label">System flow</p>
+            <ol class="flow-list" aria-label="Consnow architecture flow">
+              <li class="flow-node">
+                <span class="flow-name">Compose client</span>
+                <span class="flow-detail">Kotlin · MVVM · Room · Foreground Service sync</span>
+              </li>
+              <li class="flow-edge" aria-hidden="true"><span>HTTPS / JWT</span></li>
+              <li class="flow-node flow-node--accent">
+                <span class="flow-name">NestJS REST API</span>
+                <span class="flow-detail">TypeORM · JWT auth · invite codes</span>
+              </li>
+              <li class="flow-edge" aria-hidden="true"><span>TypeORM</span></li>
+              <li class="flow-node">
+                <span class="flow-name">PostgreSQL</span>
+                <span class="flow-detail">Steps &amp; connections</span>
+              </li>
+            </ol>
+          </div>
+        </article>
+      </div>
+
+      <div class="container">
+        <div class="projects-grid">
+          <!-- Infinity Interns: production development & maintenance -->
+          <article class="project-card project-card--wide reveal" aria-labelledby="ii-title">
+            <div class="card-media browser-stage">
+              <div class="browser-frame">
+                <div class="browser-chrome">
+                  <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="browser-url">infinityinterns.com</span>
+                </div>
+                <div class="browser-viewport">
+                  <img
+                    src="./assets/images/infinity-interns.webp"
+                    width="960"
+                    height="434"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Infinity Interns UGC internship portal homepage showing programs and certification verification"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <p class="card-eyebrow">Production · Since <time datetime="2026-10">Oct 2026</time></p>
+              <h3 id="ii-title" class="card-title">Infinity Interns — Platform Maintenance &amp; CI/CD</h3>
+              <p class="card-definition">Infinity Interns is a live internship and certification web platform that Ankit Pandey maintains as a freelance developer, including its security recovery and GitHub Actions deployment pipeline.</p>
+
+              <ol class="ops-strip" aria-label="Production work on Infinity Interns">
+                <li><span class="ops-step">01</span><span class="ops-name">Recovery</span><span class="ops-detail">Took over a compromised live platform after a hostile handover.</span></li>
+                <li><span class="ops-step">02</span><span class="ops-name">Security audit</span><span class="ops-detail">Inspected the server for backdoors and rotated all credentials.</span></li>
+                <li><span class="ops-step">03</span><span class="ops-name">CI/CD</span><span class="ops-detail">Built an automated GitHub Actions pipeline, replacing unsafe manual deployments.</span></li>
+                <li><span class="ops-step">04</span><span class="ops-name">Maintenance</span><span class="ops-detail">Sole active maintainer, keeping the production portal live.</span></li>
+              </ol>
+
+              <div class="pill-list">
                 <span class="tech-pill">Laravel</span>
                 <span class="tech-pill">PHP</span>
                 <span class="tech-pill">MySQL</span>
                 <span class="tech-pill">GitHub Actions</span>
               </div>
-            </div>
-          </li>
-        </ol>
 
-        <div class="timeline-secondary-wrap reveal">
-          <p class="timeline-group-label">Electrical Engineering Internships</p>
-          <ol class="timeline timeline--secondary stagger">
-            <li class="timeline-item timeline-item--secondary reveal-item" style="--i: 0">
-              <div class="timeline-period">
-                <span class="timeline-date"><time datetime="2025-12">Dec 2025</time> – <time datetime="2026-01">Jan 2026</time></span>
-              </div>
-              <div class="timeline-content">
-                <h3 class="timeline-role">Technical Intern — SBPDCL</h3>
-                <p class="timeline-org">South Bihar Power Distribution Company · Engineering Internship</p>
-                <ul class="timeline-bullets">
-                  <li>Analyzed operational datasets, designed test scenarios, and delivered structured analytical reports under daily engineering deadlines.</li>
-                </ul>
-              </div>
-            </li>
-
-            <li class="timeline-item timeline-item--secondary reveal-item" style="--i: 1">
-              <div class="timeline-period">
-                <span class="timeline-date"><time datetime="2025-06">Jun</time> – <time datetime="2025-07">Jul 2025</time></span>
-              </div>
-              <div class="timeline-content">
-                <h3 class="timeline-role">Technical Intern — BSPTCL</h3>
-                <p class="timeline-org">Bihar State Power Transmission Company · Engineering Internship</p>
-                <ul class="timeline-bullets">
-                  <li>Verified system configurations against specifications and compiled root-cause fault reports in coordination with field and technical teams.</li>
-                </ul>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. FEATURED PROJECTS -->
-    <section id="projects" class="section" aria-labelledby="projects-heading">
-      <div class="container">
-        <div class="section-header reveal">
-          <p class="section-eyebrow">03 / FEATURED PROJECTS</p>
-          <h2 id="projects-heading" class="section-title">Projects: Android and Full-Stack Applications</h2>
-          <p class="section-sub">Production Android apps, full-stack web services, and live platform recovery.</p>
-        </div>
-
-        <!-- Tier 1 Flagship Case Study: Consnow -->
-        <article class="flagship-card reveal" aria-labelledby="consnow-title">
-          <div class="flagship-copy">
-            <div class="project-meta">
-              <span class="eyebrow-tag">FLAGSHIP CASE STUDY</span>
-              <span class="status-badge">
-                <span class="live-dot" aria-hidden="true"></span>
-                <span>In Play Store testing</span>
-              </span>
-            </div>
-
-            <h3 id="consnow-title" class="flagship-title">Consnow — Android Live-Status Sharing App</h3>
-
-            <div class="case-study-blocks">
-              <div class="case-block">
-                <h4>What it does &amp; problem solved</h4>
-                <p>Consnow is an Android app, built independently by Ankit Pandey, that lets close contacts see each other's daily steps, recent movement and phone-unlock status without sending check-in messages.</p>
-                <p>It passively shares today's step count, movement recency, and last-unlock state with close contacts—eliminating routine "are you awake?" check-in texts.</p>
-              </div>
-
-              <div class="case-block">
-                <h4>My contribution &amp; stack</h4>
-                <p>Solo-built both the Android client and the REST API backend: JWT registration/login, idempotent peer invite codes, and monotonic daily step syncing.</p>
-                <div class="pill-list">
-                  <span class="tech-pill">Kotlin</span>
-                  <span class="tech-pill">Jetpack Compose</span>
-                  <span class="tech-pill">NestJS</span>
-                  <span class="tech-pill">PostgreSQL</span>
-                  <span class="tech-pill">JWT</span>
-                </div>
-              </div>
-
-              <div class="case-block">
-                <h4>Key technical challenge</h4>
-                <p>OEM battery throttling (such as OnePlus aggressive background limits) kills scheduled background work after 30–60+ minutes; solved with a resilient Foreground Service sync loop so live status stays fresh.</p>
+              <div class="project-actions">
+                <a href="https://infinityinterns.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                  <span>Live Site</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7" /><polyline points="7 7 17 7 17 17" /></svg>
+                </a>
               </div>
             </div>
+          </article>
 
-            <div class="project-actions">
-              <a href="./consnow.apk" download class="btn btn-primary btn-sm">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
-                <span>Download APK</span>
-              </a>
-              <a href="https://github.com/AnkitCodesHub/consnow-backend" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" /></svg>
-                <span>Backend GitHub</span>
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7" /><polyline points="7 7 17 7 17 17" /></svg>
-              </a>
-              <a href="https://github.com/AnkitCodesHub/Consnow-android" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-                <span>Android GitHub</span>
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7" /><polyline points="7 7 17 7 17 17" /></svg>
-              </a>
-              <a href="https://ankitcodeshub.github.io/consow-privacy/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
-                <span>Privacy policy</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="flagship-stage">
-            <div class="phone-frame phone-frame--flagship">
-              <img
-                src="./assets/images/consnow.webp"
-                width="440"
-                height="985"
-                loading="lazy"
-                decoding="async"
-                alt="Consnow Android app UI showing 241 today's steps, sync badge, unlocked state, invite code 2F8LRJ, and connected contact"
-              />
-            </div>
-
-            <div class="arch-diagram">
-              <p class="arch-label">SYSTEM FLOW</p>
-              <svg class="arch-svg" viewBox="0 0 320 132" role="img" aria-label="Consnow architecture flow: Compose Client and Foreground Service sync over HTTPS JWT to NestJS API and PostgreSQL">
-                <rect x="20" y="6" width="280" height="32" rx="8" class="arch-box" />
-                <text x="160" y="26" text-anchor="middle" class="arch-text">Compose Client + FGS Sync</text>
-
-                <line x1="160" y1="38" x2="160" y2="56" class="arch-arrow-line" />
-                <polygon points="156,52 164,52 160,58" class="arch-arrow-head" />
-                <text x="172" y="51" class="arch-meta">HTTPS / JWT</text>
-
-                <rect x="20" y="60" width="280" height="32" rx="8" class="arch-box arch-box--accent" />
-                <text x="160" y="80" text-anchor="middle" class="arch-text">NestJS REST API</text>
-
-                <line x1="160" y1="92" x2="160" y2="104" class="arch-link-line" />
-                <rect x="52" y="104" width="216" height="24" rx="6" class="arch-box arch-box--db" />
-                <text x="160" y="120" text-anchor="middle" class="arch-subtext">PostgreSQL (Steps &amp; Connections)</text>
-              </svg>
-            </div>
-          </div>
-        </article>
-
-        <!-- Tier 2 Supporting Projects (3-column editorial grid) -->
-        <div class="projects-grid reveal stagger">
-          <!-- 2. Smart DND -->
-          <article class="project-card reveal-item" style="--i: 0">
+          <!-- Smart DND -->
+          <article class="project-card reveal" aria-labelledby="dnd-title">
             <div class="card-media phone-stage">
               <div class="phone-frame phone-frame--card">
                 <img
@@ -562,10 +534,12 @@
 
             <div class="card-body">
               <p class="card-eyebrow">Android Automation</p>
-              <h3 class="card-title">Smart DND — Android Call Auto-Responder</h3>
+              <h3 id="dnd-title" class="card-title">Smart DND — Android Call Auto-Responder</h3>
               <p class="card-definition">Smart DND is an Android app by Ankit Pandey that automatically replies by SMS to incoming callers based on a status such as Studying, Sleeping, Driving or Meeting.</p>
 
-              <dl class="card-details">
+              <details class="card-more" open>
+                <summary>Problem, work and challenge</summary>
+                <dl class="card-details">
                 <div>
                   <dt>Problem</dt>
                   <dd>Manually declining calls and texting back during focus blocks.</dd>
@@ -579,6 +553,7 @@
                   <dd>Handled version-specific Android Telephony/SMS permissions and Foreground Service reliability across OS builds.</dd>
                 </div>
               </dl>
+              </details>
 
               <div class="pill-list">
                 <span class="tech-pill">Kotlin</span>
@@ -600,65 +575,8 @@
             </div>
           </article>
 
-          <!-- 3. Infinity Interns -->
-          <article class="project-card reveal-item" style="--i: 1">
-            <div class="card-media browser-stage">
-              <div class="browser-frame">
-                <div class="browser-chrome">
-                  <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-                  <span class="browser-url">infinityinterns.com</span>
-                </div>
-                <div class="browser-viewport">
-                  <img
-                    src="./assets/images/infinity-interns.webp"
-                    width="960"
-                    height="434"
-                    loading="lazy"
-                    decoding="async"
-                    alt="Infinity Interns UGC internship portal homepage showing programs and certification verification"
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div class="card-body">
-              <p class="card-eyebrow">Production Recovery &amp; DevOps</p>
-              <h3 class="card-title">Infinity Interns — Platform Maintenance &amp; CI/CD</h3>
-              <p class="card-definition">Infinity Interns is a live internship and certification web platform that Ankit Pandey maintains as a freelance developer, including its security recovery and GitHub Actions deployment pipeline.</p>
-
-              <dl class="card-details">
-                <div>
-                  <dt>Problem</dt>
-                  <dd>Compromised live platform after hostile handover and unsafe manual server deployments.</dd>
-                </div>
-                <div>
-                  <dt>Work</dt>
-                  <dd>Audited server for backdoors, rotated credentials, and shipped automated GitHub Actions CI/CD; sole active maintainer.</dd>
-                </div>
-                <div>
-                  <dt>Challenge</dt>
-                  <dd>Hardened access and automated zero-downtime deployments while keeping the production portal live.</dd>
-                </div>
-              </dl>
-
-              <div class="pill-list">
-                <span class="tech-pill">Laravel</span>
-                <span class="tech-pill">PHP</span>
-                <span class="tech-pill">MySQL</span>
-                <span class="tech-pill">GitHub Actions</span>
-              </div>
-
-              <div class="project-actions">
-                <a href="https://infinityinterns.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-                  <span>Live Site</span>
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7" /><polyline points="7 7 17 7 17 17" /></svg>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 4. PassOP -->
-          <article class="project-card reveal-item" style="--i: 2">
+          <!-- PassOP -->
+          <article class="project-card project-card--half reveal" aria-labelledby="passop-title">
             <div class="card-media browser-stage">
               <div class="browser-frame">
                 <div class="browser-chrome">
@@ -700,10 +618,12 @@
 
             <div class="card-body">
               <p class="card-eyebrow">Full-Stack Web App</p>
-              <h3 class="card-title">PassOP — Password Manager</h3>
+              <h3 id="passop-title" class="card-title">PassOP — Password Manager</h3>
               <p class="card-definition">PassOP is a full-stack password manager built with React, Express and MongoDB that encrypts stored credentials with AES-256-CBC on the server.</p>
 
-              <dl class="card-details">
+              <details class="card-more" open>
+                <summary>Problem, work and challenge</summary>
+                <dl class="card-details">
                 <div>
                   <dt>Problem</dt>
                   <dd>Managing and generating strong credentials across services from one web interface.</dd>
@@ -717,6 +637,7 @@
                   <dd>Validating payloads, generating per-record 16-byte IVs, and handling async loading and API error states cleanly.</dd>
                 </div>
               </dl>
+              </details>
 
               <p class="card-note">Live demo hosted on Render free tier (may pause during cold starts).</p>
 
@@ -739,53 +660,132 @@
               </div>
             </div>
           </article>
+
+          <!-- Interactive Mac-style portfolio (separate link) -->
+          <article class="project-card project-card--half project-card--link reveal" id="interactive-showcase" aria-labelledby="interactive-heading">
+            <div class="card-media browser-stage">
+              <div class="browser-frame">
+                <div class="browser-chrome">
+                  <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="browser-url">ankit-mac-portfolio.workers.dev</span>
+                </div>
+                <div class="browser-viewport">
+                  <img
+                    src="./assets/images/interactive-portfolio.webp"
+                    width="960"
+                    height="600"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Interactive macOS-inspired desktop portfolio showing Finder window, desktop folders, and bottom application dock"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <p class="card-eyebrow">Creative frontend · Interactive UI</p>
+              <h3 id="interactive-heading" class="card-title">Interactive Mac-Style Portfolio</h3>
+              <p class="card-definition">An interactive portfolio inspired by the macOS desktop experience. Explore my projects, applications and digital workspace.</p>
+              <div class="project-actions">
+                <a href="https://ankit-mac-portfolio.hrishabkumarpandey022.workers.dev/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                  <span>Explore Interactive Portfolio</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7" /><polyline points="7 7 17 7 17 17" /></svg>
+                </a>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- INTERACTIVE PORTFOLIO SHOWCASE -->
-    <section id="interactive-showcase" class="section section--compact" aria-labelledby="interactive-heading">
-      <div class="container">
-        <article class="interactive-card reveal">
-          <div class="interactive-copy">
-            <p class="section-eyebrow">CREATIVE FRONTEND · INTERACTIVE UI</p>
-            <h2 id="interactive-heading" class="interactive-title">Want to explore something different?</h2>
-            <p class="interactive-desc">
-              I've also built an interactive portfolio inspired by the macOS desktop experience. Explore my projects, applications and digital workspace.
-            </p>
-            <div class="interactive-actions">
-              <a
-                href="https://ankit-mac-portfolio.hrishabkumarpandey022.workers.dev/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-secondary"
-              >
-                <span>Explore Interactive Portfolio</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7" /><polyline points="7 7 17 7 17 17" /></svg>
-              </a>
-              <span class="interactive-url">ankit-mac-portfolio.hrishabkumarpandey022.workers.dev</span>
-            </div>
-          </div>
+    <!-- 4. EXPERIENCE -->
+    <section id="experience" class="section" aria-labelledby="experience-heading">
+      <div class="container split">
+        <div class="split-aside reveal">
+          <p class="section-eyebrow">03 / Experience</p>
+          <h2 id="experience-heading" class="section-title">Experience</h2>
+        </div>
 
-          <div class="interactive-stage">
-            <div class="browser-frame interactive-browser">
-              <div class="browser-chrome">
-                <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-                <span class="browser-url">ankit-mac-portfolio.hrishabkumarpandey022.workers.dev</span>
+        <div class="split-main">
+          <ol class="timeline reveal">
+            <li class="timeline-item">
+              <div class="timeline-period">
+                <span class="timeline-date"><time datetime="2026-09">Sep 2026</time> – Present</span>
+                <span class="timeline-scope">Play Store Testing</span>
               </div>
-              <div class="browser-viewport">
-                <img
-                  src="./assets/images/interactive-portfolio.webp"
-                  width="960"
-                  height="600"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Interactive macOS-inspired desktop portfolio showing Finder window, desktop folders, and bottom application dock"
-                />
+              <div class="timeline-content">
+                <h3 class="timeline-role">Sole Developer &amp; Creator — Consnow</h3>
+                <p class="timeline-org">Android &amp; Full-Stack Product</p>
+                <ul class="timeline-bullets">
+                  <li>Designed and built the application end to end, pairing a Kotlin and Jetpack Compose Android client (MVVM, Room) with a NestJS, TypeORM, and PostgreSQL backend secured via JWT authentication.</li>
+                  <li>Engineered resilient background synchronization with a Foreground Service sync loop to keep live step and last-unlock updates flowing despite restrictive OEM battery throttling.</li>
+                  <li>Implemented local Room persistence for offline data handling, REST database integration, and ongoing production debugging and maintenance.</li>
+                </ul>
+                <div class="pill-list">
+                  <span class="tech-pill">Kotlin</span>
+                  <span class="tech-pill">Jetpack Compose</span>
+                  <span class="tech-pill">MVVM</span>
+                  <span class="tech-pill">Room</span>
+                  <span class="tech-pill">NestJS</span>
+                  <span class="tech-pill">TypeORM</span>
+                  <span class="tech-pill">PostgreSQL</span>
+                  <span class="tech-pill">JWT</span>
+                </div>
               </div>
-            </div>
+            </li>
+
+            <li class="timeline-item">
+              <div class="timeline-period">
+                <span class="timeline-date"><time datetime="2026-10">Oct 2026</time> – Present</span>
+                <span class="timeline-scope">Production Web</span>
+              </div>
+              <div class="timeline-content">
+                <h3 class="timeline-role">Freelance Developer — Infinity Interns</h3>
+                <p class="timeline-org">Laravel / PHP / MySQL · Production Platform</p>
+                <ul class="timeline-bullets">
+                  <li>Led production platform recovery and security auditing after a hostile developer handover, inspecting the server for backdoors and rotating all credentials.</li>
+                  <li>Built an automated GitHub Actions CI/CD pipeline from scratch and continue to manage production deployment maintenance as sole active maintainer.</li>
+                </ul>
+                <div class="pill-list">
+                  <span class="tech-pill">Laravel</span>
+                  <span class="tech-pill">PHP</span>
+                  <span class="tech-pill">MySQL</span>
+                  <span class="tech-pill">GitHub Actions</span>
+                </div>
+              </div>
+            </li>
+          </ol>
+
+          <div class="timeline-secondary reveal">
+            <p class="meta-label">Electrical Engineering Internships</p>
+            <ol class="timeline timeline--secondary">
+              <li class="timeline-item">
+                <div class="timeline-period">
+                  <span class="timeline-date"><time datetime="2025-12">Dec 2025</time> – <time datetime="2026-01">Jan 2026</time></span>
+                </div>
+                <div class="timeline-content">
+                  <h3 class="timeline-role">Technical Intern — SBPDCL</h3>
+                  <p class="timeline-org">South Bihar Power Distribution Company · Engineering Internship</p>
+                  <ul class="timeline-bullets">
+                    <li>Analyzed operational datasets, designed test scenarios, and delivered structured analytical reports under daily engineering deadlines.</li>
+                  </ul>
+                </div>
+              </li>
+
+              <li class="timeline-item">
+                <div class="timeline-period">
+                  <span class="timeline-date"><time datetime="2025-06">Jun</time> – <time datetime="2025-07">Jul 2025</time></span>
+                </div>
+                <div class="timeline-content">
+                  <h3 class="timeline-role">Technical Intern — BSPTCL</h3>
+                  <p class="timeline-org">Bihar State Power Transmission Company · Engineering Internship</p>
+                  <ul class="timeline-bullets">
+                    <li>Verified system configurations against specifications and compiled root-cause fault reports in coordination with field and technical teams.</li>
+                  </ul>
+                </div>
+              </li>
+            </ol>
           </div>
-        </article>
+        </div>
       </div>
     </section>
 
@@ -793,120 +793,135 @@
     <section id="skills" class="section" aria-labelledby="skills-heading">
       <div class="container">
         <div class="section-header reveal">
-          <p class="section-eyebrow">04 / TECHNICAL SKILLS</p>
+          <p class="section-eyebrow">04 / Technical skills</p>
           <h2 id="skills-heading" class="section-title">Technical Skills</h2>
           <p class="section-sub">Technologies applied across shipped Android apps, REST APIs, and production web systems.</p>
         </div>
 
-        <div class="skills-table reveal stagger">
-          <div class="skill-row reveal-item" style="--i: 0">
-            <h3 class="skill-category">Android Development</h3>
-            <div class="skill-tags">
-              <span class="tech-pill">Kotlin</span>
-              <span class="tech-pill">Android SDK</span>
-              <span class="tech-pill">Jetpack Compose</span>
-              <span class="tech-pill">Room</span>
-              <span class="tech-pill">WorkManager</span>
-              <span class="tech-pill">Telephony &amp; SMS APIs</span>
+        <div class="stack reveal">
+          <div class="stack-figure" aria-hidden="true">
+            <div class="stack-plates">
+              <div class="plate plate--data"><span>Data</span></div>
+              <div class="plate plate--backend"><span>Backend</span></div>
+              <div class="plate plate--frontend"><span>Frontend</span></div>
+              <div class="plate plate--android"><span>Android</span></div>
             </div>
           </div>
 
-          <div class="skill-row reveal-item" style="--i: 1">
-            <h3 class="skill-category">Frontend</h3>
-            <div class="skill-tags">
-              <span class="tech-pill">React</span>
-              <span class="tech-pill">JavaScript (ES6+)</span>
-              <span class="tech-pill">HTML5</span>
-              <span class="tech-pill">CSS3</span>
-              <span class="tech-pill">Tailwind CSS</span>
-            </div>
-          </div>
-
-          <div class="skill-row reveal-item" style="--i: 2">
-            <h3 class="skill-category">Backend &amp; APIs</h3>
-            <div class="skill-tags">
-              <span class="tech-pill">Node.js</span>
-              <span class="tech-pill">NestJS</span>
-              <span class="tech-pill">Express.js</span>
-              <span class="tech-pill">RESTful APIs</span>
-              <span class="tech-pill">JWT Auth</span>
-              <span class="tech-pill">Laravel / PHP</span>
-            </div>
-          </div>
-
-          <div class="skill-row reveal-item" style="--i: 3">
-            <h3 class="skill-category">Databases</h3>
-            <div class="skill-tags">
-              <span class="tech-pill">PostgreSQL</span>
-              <span class="tech-pill">MongoDB</span>
-              <span class="tech-pill">Firebase</span>
-              <span class="tech-pill">MySQL</span>
-            </div>
-          </div>
-
-          <div class="skill-row reveal-item" style="--i: 4">
-            <h3 class="skill-category">DevOps &amp; Tools</h3>
-            <div class="skill-tags">
-              <span class="tech-pill">Git</span>
-              <span class="tech-pill">GitHub</span>
-              <span class="tech-pill">GitHub Actions</span>
-              <span class="tech-pill">Android Studio</span>
-              <span class="tech-pill">VS Code</span>
-            </div>
-          </div>
+          <ul class="stack-layers">
+            <li class="layer" data-layer="android" tabindex="0">
+              <div class="layer-head">
+                <h3 class="layer-name">Android Development</h3>
+                <p class="layer-used">Used in Consnow, Smart DND</p>
+              </div>
+              <div class="pill-list">
+                <span class="tech-pill">Kotlin</span>
+                <span class="tech-pill">Android SDK</span>
+                <span class="tech-pill">Jetpack Compose</span>
+                <span class="tech-pill">Room</span>
+                <span class="tech-pill">WorkManager</span>
+                <span class="tech-pill">Telephony &amp; SMS APIs</span>
+              </div>
+            </li>
+            <li class="layer" data-layer="frontend" tabindex="0">
+              <div class="layer-head">
+                <h3 class="layer-name">Frontend</h3>
+                <p class="layer-used">Used in PassOP, this portfolio</p>
+              </div>
+              <div class="pill-list">
+                <span class="tech-pill">React</span>
+                <span class="tech-pill">JavaScript (ES6+)</span>
+                <span class="tech-pill">HTML5</span>
+                <span class="tech-pill">CSS3</span>
+                <span class="tech-pill">Tailwind CSS</span>
+              </div>
+            </li>
+            <li class="layer" data-layer="backend" tabindex="0">
+              <div class="layer-head">
+                <h3 class="layer-name">Backend &amp; APIs</h3>
+                <p class="layer-used">Used in Consnow, PassOP, Infinity Interns</p>
+              </div>
+              <div class="pill-list">
+                <span class="tech-pill">Node.js</span>
+                <span class="tech-pill">NestJS</span>
+                <span class="tech-pill">Express.js</span>
+                <span class="tech-pill">RESTful APIs</span>
+                <span class="tech-pill">JWT Auth</span>
+                <span class="tech-pill">Laravel / PHP</span>
+              </div>
+            </li>
+            <li class="layer" data-layer="data" tabindex="0">
+              <div class="layer-head">
+                <h3 class="layer-name">Databases</h3>
+                <p class="layer-used">Used in Consnow, PassOP, Infinity Interns</p>
+              </div>
+              <div class="pill-list">
+                <span class="tech-pill">PostgreSQL</span>
+                <span class="tech-pill">MongoDB</span>
+                <span class="tech-pill">Firebase</span>
+                <span class="tech-pill">MySQL</span>
+              </div>
+            </li>
+            <li class="layer layer--tools" data-layer="tools">
+              <div class="layer-head">
+                <h3 class="layer-name">DevOps &amp; Tools</h3>
+                <p class="layer-used">Used in Infinity Interns CI/CD and every project</p>
+              </div>
+              <div class="pill-list">
+                <span class="tech-pill">Git</span>
+                <span class="tech-pill">GitHub</span>
+                <span class="tech-pill">GitHub Actions</span>
+                <span class="tech-pill">Android Studio</span>
+                <span class="tech-pill">VS Code</span>
+              </div>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- 6. EDUCATION -->
-    <section id="education" class="section section--compact" aria-labelledby="education-heading">
-      <div class="container">
-        <div class="section-header reveal">
-          <p class="section-eyebrow">05 / EDUCATION</p>
+    <!-- 6. EDUCATION (with leadership) -->
+    <section id="education" class="section" aria-labelledby="education-heading">
+      <div class="container split reveal">
+        <div class="split-aside">
+          <p class="section-eyebrow">05 / Education</p>
           <h2 id="education-heading" class="section-title">Education</h2>
         </div>
 
-        <article class="education-card reveal">
-          <div class="education-main">
-            <h3>B.Tech in Electrical Engineering — Government Engineering College, Nawada</h3>
-            <p class="education-detail">CGPA: <span class="tabular">7.65 / 10</span> · Built core engineering systems foundations alongside self-taught Android and full-stack software development.</p>
-          </div>
-          <div class="education-period">
-            <span><time datetime="2022">2022</time> – <time datetime="2026">2026</time></span>
-          </div>
-        </article>
-      </div>
-    </section>
+        <div class="split-main">
+          <article class="edu-item">
+            <div class="timeline-period">
+              <span class="timeline-date"><time datetime="2022">2022</time> – <time datetime="2026">2026</time></span>
+            </div>
+            <div>
+              <h3 class="edu-title">B.Tech in Electrical Engineering — Government Engineering College, Nawada</h3>
+              <p class="edu-detail">CGPA: <span class="tabular">7.65 / 10</span> · Built core engineering systems foundations alongside self-taught Android and full-stack software development.</p>
+            </div>
+          </article>
 
-    <!-- 7. LEADERSHIP & ACTIVITIES -->
-    <section id="leadership" class="section section--compact" aria-labelledby="leadership-heading">
-      <div class="container">
-        <div class="section-header reveal">
-          <p class="section-eyebrow">06 / LEADERSHIP &amp; ACTIVITIES</p>
-          <h2 id="leadership-heading" class="section-title">Leadership &amp; Campus Coordination</h2>
+          <article class="edu-item edu-item--sub" id="leadership" aria-labelledby="leadership-heading">
+            <div class="timeline-period">
+              <span class="timeline-date"><time datetime="2025">2025</time> – <time datetime="2026">2026</time></span>
+              <span class="timeline-scope">Leadership &amp; Activities</span>
+            </div>
+            <div>
+              <h3 id="leadership-heading" class="edu-title">Student Coordinator — Training &amp; Placement Office</h3>
+              <p class="timeline-org">Government Engineering College, Nawada</p>
+              <ul class="timeline-bullets">
+                <li>Coordinated scheduling and stakeholder communication across concurrent placement drives while maintaining candidate data accuracy.</li>
+                <li>Managed logistics for company visits and on-campus interviews, handling last-minute schedule changes cleanly.</li>
+              </ul>
+            </div>
+          </article>
         </div>
-
-        <article class="leadership-card reveal">
-          <div class="timeline-period">
-            <span class="timeline-date"><time datetime="2025">2025</time> – <time datetime="2026">2026</time></span>
-          </div>
-          <div class="timeline-content">
-            <h3 class="timeline-role">Student Coordinator — Training &amp; Placement Office</h3>
-            <p class="timeline-org timeline-org--muted">Government Engineering College, Nawada</p>
-            <ul class="timeline-bullets">
-              <li>Coordinated scheduling and stakeholder communication across concurrent placement drives while maintaining candidate data accuracy.</li>
-              <li>Managed logistics for company visits and on-campus interviews, handling last-minute schedule changes cleanly.</li>
-            </ul>
-          </div>
-        </article>
       </div>
     </section>
 
-    <!-- 8. CONTACT -->
-    <section id="contact" class="section" aria-labelledby="contact-heading">
+    <!-- 7. CONTACT -->
+    <section id="contact" class="section section--contact" aria-labelledby="contact-heading">
       <div class="container contact-grid reveal">
         <div class="contact-info">
-          <p class="section-eyebrow">07 / CONTACT</p>
+          <p class="section-eyebrow">06 / Contact</p>
           <h2 id="contact-heading" class="section-title">Contact Ankit Pandey</h2>
           <p class="contact-intro">
             Let's discuss Android or full-stack roles. Available for software engineering roles, internships, and selected freelance projects. Reach out directly via email or send a message using the form.
@@ -996,9 +1011,9 @@
           </div>
 
           <div class="form-footer">
-            <button type="submit" id="contact-submit" class="btn btn-primary">
+            <button type="submit" id="contact-submit" class="btn btn-primary btn-lg">
               <span>Send message</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
+              <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
             </button>
           </div>
 
