@@ -1,0 +1,13 @@
+# Internal audit and planning notes. Kept out of the repo because
+# GitHub Pages would publish committed .md files as public pages.
+SEO_AUDIT.md
+KEYWORD_RESEARCH.md
+AEO_AUDIT.md
+GEO_STRATEGY.md
+EEAT_AUDIT.md
+PRIORITIZED_IMPLEMENTATION_PLAN.md
+IMPLEMENTATION_REPORT.md
+PORTFOLIO_QA_REPORT.md
+PORTFOLIO_REDESIGN_PLAN.md
+
+.DS_Store

@@ -1,0 +1,149 @@
+/* ==========================================================================
+   Design Tokens — Graphite + Warm White + Electric Blue
+   Technical Editorial Restraint · WCAG AA Verified
+   ========================================================================== */
+
+:root {
+  /* Palette — Dark Graphite (Default) */
+  --bg-canvas: #101318;
+  --bg-surface: #191f28;
+  --bg-elevated: #212936;
+  --bg-recessed: #0b0e12;
+  --bg-nav: rgba(16, 19, 24, 0.92);
+
+  --text-primary: #f4f5f7;
+  --text-secondary: #a6afbd;
+  --text-muted: #8490a3;
+
+  --accent: #4385f5;
+  --accent-hover: #5a94f7;
+  --accent-subtle: rgba(67, 133, 245, 0.12);
+
+  /* High-contrast CTA surface (5.17:1 WCAG AA pass with #FFFFFF) */
+  --cta-bg: #2563eb;
+  --cta-bg-hover: #1d4ed8;
+  --cta-text: #ffffff;
+
+  --border-subtle: #303a49;
+  --border-strong: #414e62;
+  --border-hairline: rgba(244, 245, 247, 0.08);
+
+  --status-live: #34d399;
+  --status-live-ring: rgba(52, 211, 153, 0.18);
+  --danger: #f87171;
+  --danger-bg: #991b1b;
+  --danger-text: #ffffff;
+  --success-text: #34d399;
+
+  --bezel-bg: #11151c;
+  --bezel-border: #303a49;
+  --browser-dot: #303a49;
+
+  color-scheme: dark;
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --text-h1: clamp(2.375rem, 5vw, 3.75rem);
+  --text-subtitle: clamp(1.125rem, 2vw, 1.375rem);
+  --text-h2: clamp(1.5rem, 3vw, 2rem);
+  --text-flagship: clamp(1.375rem, 2.2vw, 1.625rem);
+  --text-h3: 1.125rem;
+  --text-lead: 1.0625rem;
+  --text-body: 0.9375rem;
+  --text-sm: 0.875rem;
+  --text-mono: 0.8125rem;
+  --text-xs: 0.75rem;
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-14: 3.5rem;   /* 56px */
+  --space-16: 4rem;     /* 64px */
+  --space-22: 5.5rem;   /* 88px */
+  --space-24: 6rem;     /* 96px */
+  --space-28: 7rem;     /* 112px */
+
+  /* Layout Widths */
+  --container-max: 1200px;
+  --gutter: 24px;
+  --gutter-mobile: 20px;
+  --nav-height: 64px;
+  --nav-height-mobile: 60px;
+
+  /* Border Radii */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --shadow-media: 0 20px 44px rgba(0, 0, 0, 0.48);
+  --shadow-float: 0 10px 28px rgba(0, 0, 0, 0.42);
+  --shadow-pop: 0 20px 48px rgba(0, 0, 0, 0.56);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-reveal: 350ms;
+
+  /* Responsive Breakpoint Tokens (reference values used in @media rules) */
+  --bp-xs: 380px;       /* Small mobile: 320px - 375px */
+  --bp-sm: 640px;       /* Standard mobile: 390px - 430px */
+  --bp-md: 900px;       /* Tablet nav/stack threshold */
+  --bp-lg: 1080px;      /* Tablet grid threshold (768px - 1024px) */
+  --bp-xl: 1440px;      /* Desktop reference (1280px - 1440px+) */
+}
+
+/* Optional Light Theme — Preserves user theme-toggle feature with WCAG AA contrast */
+:root[data-theme="light"] {
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f1f5f9;
+  --bg-recessed: #e2e8f0;
+  --bg-nav: rgba(248, 250, 252, 0.92);
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-subtle: rgba(37, 99, 235, 0.1);
+
+  --cta-bg: #2563eb;
+  --cta-bg-hover: #1d4ed8;
+  --cta-text: #ffffff;
+
+  --border-subtle: #cbd5e1;
+  --border-strong: #94a3b8;
+  --border-hairline: rgba(15, 23, 42, 0.08);
+
+  --status-live: #059669;
+  --status-live-ring: rgba(5, 150, 105, 0.16);
+  --danger: #dc2626;
+  --danger-bg: #dc2626;
+  --danger-text: #ffffff;
+  --success-text: #047857;
+
+  --bezel-bg: #0f172a;
+  --bezel-border: #334155;
+  --browser-dot: #cbd5e1;
+
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --shadow-media: 0 16px 36px rgba(15, 23, 42, 0.14);
+  --shadow-float: 0 8px 24px rgba(15, 23, 42, 0.1);
+  --shadow-pop: 0 18px 44px rgba(15, 23, 42, 0.14);
+
+  color-scheme: light;
+}
