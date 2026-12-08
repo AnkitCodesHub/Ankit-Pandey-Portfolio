@@ -790,6 +790,65 @@ textarea:focus-visible,
   font-weight: 500;
 }
 
+/* In-text links (About, Quick answers, skill layers) */
+.prose a,
+.about-faq a,
+.layer-used a {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color var(--dur-quick) var(--ease-out), color var(--dur-quick) var(--ease-out);
+}
+
+.layer-used a {
+  color: inherit;
+}
+
+.prose a:hover,
+.about-faq a:hover,
+.layer-used a:hover {
+  color: var(--accent-text);
+  text-decoration-color: currentColor;
+}
+
+/* About: quick answers */
+.about-faq {
+  margin-top: var(--space-12);
+  max-width: 64ch;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.about-faq-label {
+  padding-top: var(--space-5);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.about-faq-item {
+  padding-block: var(--space-5);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.about-faq-item h3 {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-body);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+.about-faq-item p {
+  font-size: var(--text-sm);
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
 /* ===== 3. PROJECTS ===== */
 /* Flagship band */
 .flagship-wrap {

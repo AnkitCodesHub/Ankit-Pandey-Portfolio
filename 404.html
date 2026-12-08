@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page not found — Ankit Pandey</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#101318" />
+  <link rel="icon" type="image/svg+xml" href="/Ankit-Pandey-Portfolio/assets/images/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/Ankit-Pandey-Portfolio/assets/images/favicon-32.png" />
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark';
+    })();
+  </script>
+  <link rel="stylesheet" href="/Ankit-Pandey-Portfolio/assets/css/tokens.css?v=20261209" />
+  <link rel="stylesheet" href="/Ankit-Pandey-Portfolio/assets/css/styles.css?v=20261209" />
+  <style>
+    .not-found {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-block: var(--space-16);
+    }
+    .not-found .section-title { margin-bottom: var(--space-5); }
+    .not-found p.lead {
+      max-width: 52ch;
+      color: var(--text-secondary);
+      font-size: var(--text-body);
+      line-height: 1.7;
+      margin-bottom: var(--space-8);
+    }
+    .not-found-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+    }
+  </style>
+</head>
+
+<body>
+  <main class="not-found">
+    <div class="container">
+      <p class="section-eyebrow">404</p>
+      <h1 class="section-title">This page doesn&rsquo;t exist</h1>
+      <p class="lead">The link may be old or mistyped. Ankit Pandey&rsquo;s portfolio, projects and contact details are on the home page.</p>
+      <div class="not-found-links">
+        <a class="btn btn-primary" href="/Ankit-Pandey-Portfolio/"><span>Go to the portfolio</span></a>
+        <a class="btn btn-secondary" href="/Ankit-Pandey-Portfolio/#projects"><span>See projects</span></a>
+        <a class="btn btn-secondary" href="/Ankit-Pandey-Portfolio/#contact"><span>Contact</span></a>
+      </div>
+    </div>
+  </main>
+</body>
+
+</html>

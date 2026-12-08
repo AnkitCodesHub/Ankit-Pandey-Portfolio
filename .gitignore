@@ -20,3 +20,7 @@ FINAL_QA_REPORT.md
 # Local-only redesign tooling and review images
 tools/
 portrait-review/
+
+# SEO audit and implementation reports (would be published by GitHub Pages)
+FINAL_SEO_AEO_GEO_AUDIT.md
+SEO_IMPLEMENTATION_REPORT.md

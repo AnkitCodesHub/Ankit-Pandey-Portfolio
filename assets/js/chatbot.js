@@ -64,7 +64,7 @@
     },
     {
       keys: ['experience', 'sbpdcl', 'bsptcl', 't&p', 'coordinator', 'background', 'journey', 'internship'],
-      reply: 'Experience &amp; Engineering Journey:<br><br>• <b>Infinity Interns</b> (Oct 2026–Present) — Freelance Developer<br>• <b>SBPDCL</b> (Dec 2025–Jan 2026) — Technical Intern, South Bihar Power Distribution Company<br>• <b>BSPTCL</b> (Jun–Jul 2025) — Technical Intern, Bihar State Power Transmission Company<br>• <b>GEC Nawada</b> (2025–2026) — Student Coordinator, Training &amp; Placement Office',
+      reply: 'Experience &amp; Engineering Journey:<br><br>• <b>Consnow</b> (Sep 2026–Present) — Sole Developer &amp; Creator<br>• <b>Infinity Interns</b> (Oct 2026–Present) — Freelance Developer<br>• <b>SBPDCL</b> (Dec 2025–Jan 2026) — Technical Intern, South Bihar Power Distribution Company<br>• <b>BSPTCL</b> (Jun–Jul 2025) — Technical Intern, Bihar State Power Transmission Company<br>• <b>GEC Nawada</b> (2025–2026) — Student Coordinator, Training &amp; Placement Office',
       followups: ['Education', 'Projects', 'Resume']
     },
     {
