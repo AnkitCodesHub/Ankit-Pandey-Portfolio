@@ -97,7 +97,7 @@
     },
     {
       keys: ['contact', 'reach', 'email', 'message', 'connect', 'github', 'linkedin', 'instagram', 'social'],
-      reply: 'Reach Ankit directly:<br><br><b>Email:</b> ankitraj5309@gmail.com<br><b>Location:</b> Patna, Bihar, India',
+      reply: 'Reach Ankit directly:<br><br><b>Email:</b> ankitraj5309@gmail.com<br><b>Hometown:</b> Jehanabad, Bihar, India',
       links: [
         { label: 'Email Ankit', href: 'mailto:ankitraj5309@gmail.com' },
         { label: 'GitHub ↗', href: 'https://github.com/AnkitCodesHub', external: true },
