@@ -69,7 +69,7 @@
     },
     {
       keys: ['education', 'degree', 'college', 'university', 'study', 'qualification', 'btech', 'b.tech', 'electrical', 'nawada', 'cgpa'],
-      reply: 'Ankit studied <b>B.Tech in Electrical Engineering</b> at Government Engineering College, Nawada (2022–2026, CGPA: 7.65/10), alongside self-taught Android and full-stack software engineering.',
+      reply: 'Ankit completed a <b>B.Tech in Electrical Engineering</b> at Government Engineering College, Nawada (2022–2026, CGPA: 7.65/10), alongside self-taught Android and full-stack software engineering.',
       followups: ['Experience', 'Skills', 'Resume']
     },
     {
