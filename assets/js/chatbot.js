@@ -96,7 +96,9 @@
       followups: ['Contact', 'Resume', 'Projects']
     },
     {
-      keys: ['contact', 'reach', 'email', 'message', 'connect', 'github', 'linkedin', 'instagram', 'social'],
+      keys: ['contact', 'reach', 'email', 'message', 'connect', 'github', 'linkedin', 'instagram', 'social',
+        'address', 'location', 'located', 'hometown', 'home town', 'native place', 'jehanabad', 'bihar',
+        'where are you from', 'where is ankit from', "where's ankit from", 'where is he from', 'where from', 'from where', 'which city', 'which state'],
       reply: 'Reach Ankit directly:<br><br><b>Email:</b> ankitraj5309@gmail.com<br><b>Hometown:</b> Jehanabad, Bihar, India',
       links: [
         { label: 'Email Ankit', href: 'mailto:ankitraj5309@gmail.com' },
