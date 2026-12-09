@@ -175,20 +175,6 @@
   }
 
   /* --------------------------------------------------------------------------
-     4a. Project card details: open on desktop (and without JS), collapsed on
-         phones to keep cards short. Content always stays in the HTML.
-     -------------------------------------------------------------------------- */
-  const phoneQuery = window.matchMedia('(max-width: 767px)');
-  const cardDetails = Array.from(document.querySelectorAll('details.card-more'));
-  function syncCardDetails() {
-    cardDetails.forEach((d) => { d.open = !phoneQuery.matches; });
-  }
-  syncCardDetails();
-  if (phoneQuery.addEventListener) {
-    phoneQuery.addEventListener('change', syncCardDetails);
-  }
-
-  /* --------------------------------------------------------------------------
      4b. Header scroll-edge state (fade appears only when content is beneath)
      -------------------------------------------------------------------------- */
   if (header) {
