@@ -597,16 +597,16 @@ textarea:focus-visible,
   border: 1px solid var(--border-subtle);
   font-size: var(--text-meta);
   color: var(--text-secondary);
-  margin-bottom: var(--space-8);
+  margin-bottom: var(--space-6);
 }
 
 .hero-name {
   font-size: var(--text-display);
   font-weight: 600;
-  line-height: 0.92;
-  letter-spacing: -0.055em;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
   color: var(--text-primary);
-  margin-bottom: var(--space-8);
+  margin-bottom: var(--space-6);
 }
 
 .hero-name span {
@@ -651,7 +651,7 @@ textarea:focus-visible,
   position: relative;
   justify-self: end;
   width: 100%;
-  max-width: 420px;
+  max-width: 320px;
 }
 
 .hero-portrait {
@@ -661,7 +661,7 @@ textarea:focus-visible,
 
 .hero-portrait picture {
   display: block;
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-lg, 16px);
   overflow: hidden;
   aspect-ratio: 4 / 5;
   background-color: var(--bg-elevated);
@@ -2336,7 +2336,7 @@ textarea:focus-visible,
 
 @media (max-width: 1023px) {
   .hero-visual {
-    max-width: 340px;
+    max-width: 280px;
   }
 
   .flagship-head {
@@ -2450,8 +2450,8 @@ textarea:focus-visible,
   .hero-grid {
     grid-template-columns: minmax(0, 1fr) 128px;
     grid-template-areas:
-      "status status"
       "name   visual"
+      "status status"
       "title  title"
       "desc   desc"
       "actions actions"
@@ -2464,10 +2464,10 @@ textarea:focus-visible,
     display: contents;
   }
 
-  .status-pill { grid-area: status; justify-self: start; margin-bottom: var(--space-6); }
+  .status-pill { grid-area: status; justify-self: start; margin: var(--space-5) 0 0; }
   .hero-name { grid-area: name; margin-bottom: 0; font-size: clamp(3rem, 15vw, 4.25rem); }
   .hero-visual { grid-area: visual; max-width: none; justify-self: end; }
-  .hero-title { grid-area: title; margin-top: var(--space-6); }
+  .hero-title { grid-area: title; margin-top: var(--space-5); }
   .hero-desc { grid-area: desc; margin-bottom: var(--space-6); }
   .hero-actions { grid-area: actions; flex-direction: column; }
   .hero-links { grid-area: links; justify-content: center; }
