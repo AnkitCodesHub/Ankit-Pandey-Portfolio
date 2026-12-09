@@ -71,11 +71,6 @@
   --bezel-border: #2b3442;
   --browser-dot: #364152;
 
-  /* ---- 3D scene colours (read by hero-ring.js) ---- */
-  --ring-base: #8a95a6;
-  --ring-light: #4385f5;
-  --ring-bg: #0e1116;
-
   color-scheme: dark;
 
   /* ---- Typography ---- */
@@ -175,10 +170,6 @@
   --bezel-bg: #0f172a;
   --bezel-border: #334155;
   --browser-dot: #cbd5e1;
-
-  --ring-base: #64748b;
-  --ring-light: #2563eb;
-  --ring-bg: #f7f8fa;
 
   --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
   --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 24px 48px -28px rgba(15, 23, 42, 0.18);
