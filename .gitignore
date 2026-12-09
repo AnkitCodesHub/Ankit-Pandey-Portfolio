@@ -28,3 +28,9 @@ SEO_IMPLEMENTATION_REPORT.md
 # Final design audit and QA (would be published by GitHub Pages)
 FINAL_DESIGN_AUDIT.md
 FINAL_DESIGN_QA_REPORT.md
+
+# SEO audit (Dec 2026); would be published by GitHub Pages
+SEO-AUDIT/
+
+# Original source images kept locally, not deployed
+originals/
